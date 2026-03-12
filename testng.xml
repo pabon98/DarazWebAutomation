@@ -6,6 +6,7 @@
             <class name="testcases.TestHomePage">
                 <methods>
                     <include name="loadHomePage"/>
+                    <include name="testSearchProduct"/>
                     <include name="testTitle"/>
                 </methods>
             </class>
