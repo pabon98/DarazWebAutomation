@@ -16,8 +16,8 @@
 <!--                    <include name="signInWithInvalidCredentials"/>-->
                     <include name="signInWithInvalidPhoneNumber"/>
                     <include name="signInWithValidCredentials"/>
-<!--                    <include name="testLoginPageUserName"/>-->
                     <include name="testSearchProduct"/>
+                    <include name="testLoginPageUserName"/>
                 </methods>
             </class>
             <class name="testcases.TestCartPage">
