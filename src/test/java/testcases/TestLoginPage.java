@@ -21,7 +21,7 @@ public class TestLoginPage extends DriverSetUp {
     HomePage homePage = new HomePage();
 
     @Test
-    public void LoadLoginPage() throws InterruptedException {
+    public void LoadLoginPage() {
         driver.findElement(loginPage.login_page_locator).click();
         driver.manage().timeouts().implicitlyWait(Duration.ofSeconds(10));
 
@@ -29,14 +29,19 @@ public class TestLoginPage extends DriverSetUp {
     @Test
     public void signInWithInvalidCredentials() throws InterruptedException {
         driver.findElement(loginPage.password_tab_locator).click();
-        driver.findElement(loginPage.email_field_locator).sendKeys("hasinanjumpabon@gmail.com");
+        WebElement emailField = driver.findElement(loginPage.email_field_locator);
+        emailField.sendKeys(credentials.getInvalidEmail());
         Thread.sleep(1000);
-        driver.findElement(loginPage.password_field_locator).sendKeys("123456");
+        WebElement passwordField = driver.findElement(loginPage.password_field_locator);
+        passwordField.sendKeys(credentials.getInvalidPassword());
         Thread.sleep(1000);
         driver.findElement(loginPage.login_btn_locator).click();
         WebDriverWait wait = new WebDriverWait(driver, Duration.ofSeconds(10));
         wait.until(ExpectedConditions.presenceOfElementLocated(loginPage.toast_message_locator));
         Thread.sleep(2000);
+        emailField.clear();
+        passwordField.clear();
+
     }
 
     @Test
@@ -44,7 +49,7 @@ public class TestLoginPage extends DriverSetUp {
         // Going to Phone tab
         driver.findElement(loginPage.phoneNumberTab_locator).click();
         Thread.sleep(2000);
-        driver.findElement(loginPage.Phone_Number_inputField_Locator).sendKeys("0123456");
+        driver.findElement(loginPage.Phone_Number_inputField_Locator).sendKeys(credentials.getInvalidPhone());
         driver.findElement(loginPage.sendCodeViaSms_btn_locator).click();
         WebDriverWait wait = new WebDriverWait(driver, Duration.ofSeconds(10));
         wait.until(ExpectedConditions.presenceOfElementLocated(loginPage.toast_message_mobile_locator));
@@ -53,7 +58,7 @@ public class TestLoginPage extends DriverSetUp {
     }
 
     @Test
-    public void signInWithValidCredentials() throws InterruptedException {
+    public void signInWithValidCredentials(){
         // going to password tab locator
         driver.findElement(loginPage.password_tab_locator).click();
         driver.findElement(loginPage.email_field_locator).sendKeys(credentials.getEmailPhone());
@@ -72,20 +77,26 @@ public class TestLoginPage extends DriverSetUp {
             driver.findElement(loginPage.member_Passowrd_Locator).sendKeys(credentials.getPassword());
             driver.findElement(loginPage.member_Login_Locator).click();
         }
-//        WebDriverWait wait = new WebDriverWait(driver, Duration.ofSeconds(10));
-//        wait.until(ExpectedConditions.presenceOfElementLocated(loginPage.toast_message_locator));
-//        Thread.sleep(4000);
+        driver.navigate().to(homePage.home_url);
+        WebDriverWait wait = new WebDriverWait(driver, Duration.ofSeconds(15));
+        wait.until(ExpectedConditions.presenceOfElementLocated(homePage.flash_sale_locator));
 
     }
     @Test
-    public void testSearchProduct() throws InterruptedException {
+    public void testSearchProduct(){
         WebElement searchField = driver.findElement(homePage.search_product_locator);
         searchField.sendKeys("Laptop Keyboard", Keys.ENTER);
-//        WebDriverWait productVisibleWait = new WebDriverWait(driver, Duration.ofSeconds(10));
-//        productVisibleWait.until(ExpectedConditions.textToBePresentInElementLocated(homePage.search_product_title, "Laptop Keyboard"));
-        Thread.sleep(2000);
-//        searchField.clear();
-
+        try{
+            Actions searchActions = new Actions(driver);
+            searchActions.doubleClick(searchField).build().perform();
+            Thread.sleep(3000);
+            searchField.sendKeys(Keys.CONTROL + "c");
+            searchField.sendKeys(Keys.BACK_SPACE);
+            Thread.sleep(7000);
+        }
+        catch (Exception e){
+            e.printStackTrace();
+        }
 
     }
     @Test
