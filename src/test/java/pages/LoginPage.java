@@ -22,5 +22,17 @@ public class LoginPage {
     // UserName Locator
     public By user_name_locator = By.xpath("//span[@id='myAccountTrigger']");
 
+    // If verification shows
+    public By verification_modal_box_close = By.xpath("//div[@class='baxia-dialog-close']");
+    public By verification_box_text = By.xpath("//div[@class= 'warnning-text']");
+    public By slider_btn_locator = By.xpath("//span[@id='nc_1_n1z']");
+
+    // member login Page locators
+    public String member_login_page = "https://member.daraz.com.bd/user/login";
+    public By member_Email_locator = By.xpath("//input[@placeholder='Please enter your Phone Number or Email']");
+    public By member_Passowrd_Locator = By.xpath("//input[@placeholder='Please enter your password']");
+    public By member_Login_Locator = By.xpath("//button[normalize-space()='LOGIN']");
+
+
 
 }

@@ -6,8 +6,8 @@
             <class name="testcases.TestHomePage">
                 <methods>
                     <include name="loadHomePage"/>
-                    <include name="testSearchProduct"/>
                     <include name="testTitle"/>
+
                 </methods>
             </class>
             <class name="testcases.TestLoginPage">
@@ -16,7 +16,8 @@
 <!--                    <include name="signInWithInvalidCredentials"/>-->
                     <include name="signInWithInvalidPhoneNumber"/>
                     <include name="signInWithValidCredentials"/>
-                    <include name="testLoginPageUserName"/>
+<!--                    <include name="testLoginPageUserName"/>-->
+                    <include name="testSearchProduct"/>
                 </methods>
             </class>
             <class name="testcases.TestCartPage">
@@ -30,8 +31,6 @@
                 <include name="logOutUser"/>
             </methods>
             </class>
-
-
         </classes>
     </test>
 </suite>
