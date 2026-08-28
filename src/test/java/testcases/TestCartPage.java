@@ -17,7 +17,7 @@ public class TestCartPage extends DriverSetUp {
     @Test
     public void goToCartProduct() throws InterruptedException {
         Actions actions = new Actions(driver);
-        WebElement keyboardElement = driver.findElement(cartPage.mechanic_keyboard_locator);
+        WebElement keyboardElement = driver.findElement(cartPage.bedside_table_locator);
         actions.moveToElement(keyboardElement).build().perform();
         Thread.sleep(2000);
         actions.click(keyboardElement).build().perform();

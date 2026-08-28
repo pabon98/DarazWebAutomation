@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE suite SYSTEM "http://testng.org/testng-1.0.dtd">
+<suite name="All Test Suite">
+    <test verbose="2" preserve-order="true" name="D:/QA Project/Web Automation/DarazWebAutomation">
+        <classes>
+            <class name="testcases.TestHomePage">
+                <methods>
+                    <include name="loadHomePage"/>
+                    <include name="testTitle"/>
+
+                </methods>
+            </class>
+            <class name="testcases.TestLoginPage">
+                <methods>
+                    <include name="LoadLoginPage"/>
+                    <include name="signInWithInvalidPhoneNumber"/>
+                    <include name="signInWithInvalidCredentials"/>
+                    <include name="signInWithValidCredentials"/>
+                    <include name="testLoginPageUserName"/>
+                    <include name="testSearchProduct"/>
+                </methods>
+            </class>
+            <class name="testcases.TestCartPage">
+                <methods>
+                    <include name="loadCartPage"/>
+                    <include name="goToCartProduct"/>
+                </methods>
+            </class>
+            <class name="testcases.TestLogoutPage">
+            <methods>
+                <include name="logOutUser"/>
+            </methods>
+            </class>
+        </classes>
+    </test>
+</suite>
